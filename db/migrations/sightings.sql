@@ -1,0 +1,8 @@
+CREATE TABLE sightings (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  llama_id UUID NOT NULL REFERENCES llamas(id) ON DELETE CASCADE,
+  timestamp TIMESTAMPTZ NOT NULL,
+  lat DOUBLE PRECISION NOT NULL,
+  lon DOUBLE PRECISION NOT NULL,
+  image_url TEXT NOT NULL
+);

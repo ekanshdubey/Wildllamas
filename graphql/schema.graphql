@@ -1,0 +1,71 @@
+scalar Time
+
+input RegisterInput {
+  username: String!
+  email: String!
+  password: String!
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+type AuthPayload {
+  token: String!
+  user: User!
+}
+
+type User {
+  id: ID!
+  username: String!
+  email: String!
+  createdAt: Time!
+}
+
+type Llama {
+  id: ID!
+  name: String!
+  dateOfBirth: Time!
+  lastSeenTimestamp: Time!
+  lastSeenLat: Float!
+  lastSeenLon: Float!
+  distance: Float!
+}
+
+input NewLlamaInput {
+  name: String!
+  dateOfBirth: Time!
+  lastSeenTimestamp: Time!
+  lastSeenLat: Float!
+  lastSeenLon: Float!
+}
+
+input NewSightingInput {
+  llamaID: ID!
+  timestamp: Time!
+  lat: Float!
+  lon: Float!
+  image: Upload!
+}
+
+type Sighting {
+  id: ID!
+  llamaID: ID!
+  timestamp: Time!
+  lat: Float!
+  lon: Float!
+  imageURL: String!
+}
+
+type Query {
+  llamas(minDistance: Float, maxDistance: Float, limit: Int, offset: Int): [Llama!]!
+  llamaSightings(llamaID: ID!, limit: Int, offset: Int): [Sighting!]!
+}
+
+type Mutation {
+  register(input: RegisterInput!): AuthPayload!
+  login(input: LoginInput!): AuthPayload!
+  createLlama(input: NewLlamaInput!): Llama!
+  addSighting(input: NewSightingInput!): Sighting!
+}
