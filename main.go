@@ -4,22 +4,16 @@ import (
 	"log"
 	"net/http"
 
-	"ekansh/graph"
-	"ekansh/graph/generated"
-
-	"github.com/99designs/gqlgen/graphql/handler"
-	"github.com/99designs/gqlgen/graphql/playground"
+	"github.com/go-chi/chi/v5"
 	"ekansh/db"
 )
 
 func main() {
-	db.Connect()
-	resolvers := &graph.Resolver{}
-	srv := handler.NewDefaultServer(generated.NewExecutableSchema(generated.Config{Resolvers: resolvers}))
+	db.Init()
 
-	http.Handle("/", playground.Handler("GraphQL", "/query"))
-	http.Handle("/query", srv)
+	r := chi.NewRouter()
 
-	log.Printf("connect to http://localhost:8080/ for GraphQL playground")
-	log.Fatal(http.ListenAndServe(":8080", nil))
+
+	log.Println("REST API started on :8080")
+	log.Fatal(http.ListenAndServe(":8080", r))
 }

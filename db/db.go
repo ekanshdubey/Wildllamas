@@ -1,18 +1,22 @@
 package db
 
 import (
-	"gorm.io/driver/postgres"
-	"gorm.io/gorm"
+	"database/sql"
 	"log"
+
+	_ "github.com/lib/pq"
 )
 
-var DB *gorm.DB
+var DB *sql.DB
 
-func Connect() {
-	dsn := "host=localhost user=postgres password=postgres dbname=llamas port=5432 sslmode=disable"
+func Init() {
 	var err error
-	DB, err = gorm.Open(postgres.Open(dsn), &gorm.Config{})
+	DB, err = sql.Open("postgres", "postgres://user:password@localhost:5432/wild_llamas?sslmode=disable")
 	if err != nil {
-		log.Fatal("Failed to connect to database:", err)
+		log.Fatal("failed to connect to database:", err)
 	}
+	if err := DB.Ping(); err != nil {
+		log.Fatal("cannot ping database:", err)
+	}
+	log.Println("Connected to DB")
 }

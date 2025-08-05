@@ -1,16 +1,41 @@
 package auth
 
 import (
+	"net/http"
 	"time"
-	"github.com/dgrijalva/jwt-go"
+
+	"github.com/golang-jwt/jwt/v5"
 )
 
-var secretKey = []byte("pass") // Replace with env-based value in prod
+var jwtKey = []byte("wildllama_secret")
+
+type Claims struct {
+	UserID string `json:"userId"`
+	jwt.RegisteredClaims
+}
 
 func GenerateToken(userID string) (string, error) {
-	token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
-		"user_id": userID,
-		"exp":     time.Now().Add(time.Hour * 72).Unix(),
+	expires := time.Now().Add(24 * time.Hour)
+	claims := &Claims{
+		UserID: userID,
+		RegisteredClaims: jwt.RegisteredClaims{
+			ExpiresAt: jwt.NewNumericDate(expires),
+		},
+	}
+	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
+	return token.SignedString(jwtKey)
+}
+
+func ValidateToken(r *http.Request) (*Claims, error) {
+	tokenStr := r.Header.Get("Authorization")
+	if tokenStr == "" {
+		return nil, http.ErrNoCookie
+	}
+	token, err := jwt.ParseWithClaims(tokenStr[len("Bearer "):], &Claims{}, func(token *jwt.Token) (interface{}, error) {
+		return jwtKey, nil
 	})
-	return token.SignedString(secretKey)
+	if claims, ok := token.Claims.(*Claims); ok && token.Valid {
+		return claims, nil
+	}
+	return nil, err
 }
