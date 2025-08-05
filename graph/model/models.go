@@ -26,3 +26,8 @@ type Sighting struct {
 	Lon       float64 `json:"lon"`
 	ImageURL  string  `json:"imageURL"`
 }
+
+type AuthPayload struct {
+	Token  string `json:"Token"`
+	User  User `json:"User"`
+}
