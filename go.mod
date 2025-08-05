@@ -4,12 +4,7 @@ go 1.24
 
 require (
 	github.com/99designs/gqlgen v0.17.78
-	github.com/dgrijalva/jwt-go v3.2.0+incompatible
-	github.com/disintegration/imaging v1.6.2
-	github.com/golang-migrate/migrate/v4 v4.16.2
-	golang.org/x/crypto v0.40.0
-	gorm.io/driver/postgres v1.6.0
-	gorm.io/gorm v1.25.10
+	github.com/vektah/gqlparser/v2 v2.5.30
 )
 
 require (
@@ -19,5 +14,4 @@ require (
 	github.com/gorilla/websocket v1.5.0 // indirect
 	github.com/hashicorp/golang-lru/v2 v2.0.7 // indirect
 	github.com/sosodev/duration v1.3.1 // indirect
-	github.com/vektah/gqlparser/v2 v2.5.30 // indirect
 )
