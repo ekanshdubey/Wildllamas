@@ -1,10 +1,9 @@
 package models
 
 import (
-	"database/sql"
 	"errors"
-	"ekansh/internal/db"
-	"ekansh/internal/utils"
+	"ekansh/db"
+	"ekansh/auth"
 	"github.com/google/uuid"
 )
 
@@ -16,7 +15,7 @@ type User struct {
 }
 
 func CreateUser(username, email, password string) (*User, error) {
-	hash, err := utils.HashPassword(password)
+	hash, err := auth.HashPassword(password)
 	if err != nil {
 		return nil, err
 	}
@@ -35,7 +34,7 @@ func AuthenticateUser(email, password string) (*User, error) {
 	if err != nil {
 		return nil, err
 	}
-	if !utils.CheckPasswordHash(password, u.Password) {
+	if !auth.CheckPasswordHash(password, u.Password) {
 		return nil, errors.New("incorrect password")
 	}
 	return &u, nil

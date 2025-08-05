@@ -6,14 +6,12 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	"ekansh/db"
-	"ekansh/mailer"
 	"ekansh/middleware"
 	"ekansh/handlers"
 )
 
 func main() {
 	db.Init()
-	mailer.StartNotifier()
 
 	r := chi.NewRouter()
 	r.Group(func(r chi.Router) {
