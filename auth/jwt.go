@@ -2,12 +2,22 @@ package auth
 
 import (
 	"net/http"
+	"os"
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
 )
 
-var jwtKey = []byte("wildllama_secret")
+var jwtKey = getJWTKey()
+
+func getJWTKey() []byte {
+	key := os.Getenv("JWT_SECRET")
+	if key == "" {
+		// Fallback for development - should be set in production
+		key = "wildllama_secret_change_in_production"
+	}
+	return []byte(key)
+}
 
 type Claims struct {
 	UserID string `json:"userId"`
